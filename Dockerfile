@@ -5,7 +5,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
 RUN useradd -m -u 1000 user
 WORKDIR /home/user/app
 # Change VERSION to make the Space download a newer server.
-ARG VERSION=1
+ARG VERSION=2
 RUN curl -fsSL "https://play.inneractingstudio.com/server/InnerStudioServer.tar.gz?v=${VERSION}" | tar -xz \
  && chmod +x InnerStudioServer.x86_64 && chown -R user /home/user/app
 USER user
